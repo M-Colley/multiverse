@@ -7,9 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>A discussion on branches in the multiverse • multiverse</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/Nunito_Sans-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Georgia-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Nunito_Sans-0.4.10/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
@@ -23,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +53,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/MUCollective/multiverse/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/abhsarma/multiverse/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -72,9 +71,9 @@
                         <h4 data-toc-skip class="author">Abhraneel
 Sarma</h4>
             
-            <h4 data-toc-skip class="date">2025-10-22</h4>
+            <h4 data-toc-skip class="date">2026-12-04</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/MUCollective/multiverse/blob/HEAD/vignettes/branch.Rmd" class="external-link"><code>vignettes/branch.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/abhsarma/multiverse/blob/HEAD/vignettes/branch.Rmd" class="external-link"><code>vignettes/branch.Rmd</code></a></small>
       <div class="d-none name"><code>branch.Rmd</code></div>
     </div>
 
@@ -86,7 +85,7 @@ Sarma</h4>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyr.tidyverse.org" class="external-link">tidyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://purrr.tidyverse.org/" class="external-link">purrr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mucollective.github.io/multiverse/">multiverse</a></span><span class="op">)</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://abhsarma.github.io/multiverse/">multiverse</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="branches-in-a-multiverse-analysis">Branches in a multiverse analysis<a class="anchor" aria-label="anchor" href="#branches-in-a-multiverse-analysis"></a>
 </h2>
@@ -121,6 +120,8 @@ M:</p>
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">30</span>, <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 <p>Then we can use the <code><a href="../reference/branch.html">branch()</a></code> function to specify the two
 alternatives as follows:</p>
+<p><text>:1:51: unexpected ‘,’ 1: “two_levels” ~ ifelse(x &lt; 30,
+“low”, “high”), ^parse(text = input)</text></p>
 <pre><code>```{multiverse default-m-0, inside = M}
 y = branch(discretisation, 
       "two_levels" ~ ifelse(x &lt; 30, "low", "high"),
@@ -131,11 +132,6 @@ y = branch(discretisation,
 were created.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 2 × 6</span></span></span>
-<span><span class="co">##   .universe discretisation .parameter_assignment .code        .results .errors  </span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 two_levels     <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl [1]&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         2 three_levels   <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl [1]&gt;</span></span></span></code></pre>
 <p>Above, we see that the multiverse object contains two alternative
 analysis paths, one for each different option of discretisation.</p>
 <div class="section level3">
@@ -154,14 +150,13 @@ multiverse specification below, “two_levels”, and “three_levels” are
 used as option names). However, names can be omitted; if omitted, the
 entire syntax for performing that operation will be treated as the name
 for that particular option.</p>
-<p><strong>Note</strong> In this vignette, we make use of <a href="https://mucollective.github.io/multiverse/articles/multiverse-in-rmd.html"><em>multiverse
+<p><strong>Note</strong> In this vignette, we make use of <a href="https://abhsarma.github.io/multiverse/articles/multiverse-in-rmd.html"><em>multiverse
 code chunks</em></a>, a custom engine designed to work with the
 multiverse package, to implement the multiverse analyses. Please refer
 to the vignette (<code><a href="../articles/multiverse-in-rmd.html">vignette("multiverse-in-rmd")</a></code>) for more
 details. Users could instead make use of the function which is more
-suited for a script-style implementation. Please refer to the <a href="https://mucollective.github.io/multiverse/index.html">README</a>
-or refer to <code><a href="../articles/example-durante.html">vignette("example-durante")</a></code> for more
-details.</p>
+suited for a script-style implementation. Please refer to the <a href="https://abhsarma.github.io/multiverse/index.html">README</a> or
+refer to <code><a href="../articles/example-durante.html">vignette("example-durante")</a></code> for more details.</p>
 </div>
 </div>
 <div class="section level2">
@@ -214,7 +209,7 @@ a multiverse with
 per <em>parameter</em> on average, we have a multiverse with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">mn</annotation></semantics></math>
 distinct analyses and a tree with approximately
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msup><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>−</mo><mi>m</mi></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac><annotation encoding="application/x-tex">\frac{m^(n+1) - m}{m-1}</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msup><mi>m</mi><mo stretchy="false" form="prefix">(</mo></msup><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac><annotation encoding="application/x-tex">\frac{m^(n+1) - m}{m-1}</annotation></semantics></math>
 nodes.</p>
 <p>Each node in the tree contains: (1) a <em>parameter assignment</em>—a
 dictionary mapping each <em>parameter</em> onto its assigned
@@ -236,9 +231,9 @@ results of the parent node’s computation available in their execution
 environment, avoiding redundant computation. Consequently, we reduce the
 execution time from the naive approach of executing all analysis paths
 <em>separately</em>
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mi>m</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(nm^n)</annotation></semantics></math>)
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><msup><mi>m</mi><mi>n</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(nm^n)</annotation></semantics></math>)
 to executing just the code at each node in the tree:
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msup><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></msup><mo>−</mo><mi>m</mi></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\frac{m^(n+1) - m}{m - 1})</annotation></semantics></math></p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><msup><mi>m</mi><mo stretchy="false" form="prefix">(</mo></msup><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>m</mi></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(\frac{m^(n+1) - m}{m - 1})</annotation></semantics></math></p>
 </div>
 <div class="section level2">
 <h2 id="going-back-to-branches">Going back to branches<a class="anchor" aria-label="anchor" href="#going-back-to-branches"></a>
@@ -269,13 +264,13 @@ spent by a user in four different conditions which are indexed 1, 2, 3
 and 4 (the <code>modality</code> column in the following dataset). We
 will first load the data and convert the column into factor from
 integer.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"userlogs"</span><span class="op">)</span></span>
 <span><span class="va">data.userlogs.raw</span> <span class="op">=</span> <span class="va">userlogs</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span> modality <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">modality</span><span class="op">)</span> <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span> <span class="va">modality</span> <span class="op">)</span></span></code></pre></div>
 <p>We then create the multiverse object for this analysis</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The data variable <code>duration</code> is approximately normally
 distributed, however, as is common with such data it has a long
@@ -284,6 +279,8 @@ log-transform the data, or assume that it is normally distribution and
 analyse it. We can perform both analysis in our multiverse by declaring
 two branches — one where the variable is log-transformed and the other
 where it is not.</p>
+<p><text>:5:0: unexpected end of input 3: “none” ~ duration, 4: “log” ~
+log(duration) ^parse(text = input)</text></p>
 <pre><code>```{multiverse default-m-1, inside = M}
 df &lt;- data.userlogs.raw %&gt;%
     select(modality, duration) %&gt;%
@@ -295,42 +292,23 @@ df &lt;- data.userlogs.raw %&gt;%
 <p>The <code>expand</code> shows that there are two rows for the
 <code>data transform</code> branch which correspond to the two different
 reasonable alternatives for transforming time spent data.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 2 × 6</span></span></span>
-<span><span class="co">##   .universe data_transform .parameter_assignment .code        .results .errors  </span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 none           <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl [1]&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         2 log            <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl [1]&gt;</span></span></span></code></pre>
 <p>If we look at the code column, which is a list of expressions, we see
 that the variable <code>duration</code> is defined in two separate ways,
 one for each row of the multiverse table. In other words, for each
 alternate analysis path, one of these would get executed and that would
 be the how the <code>duration</code> variable is transformed for that
 analysis path.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span><span class="op">$</span><span class="va">.code</span></span></code></pre></div>
-<pre><code><span><span class="co">## [[1]]</span></span>
-<span><span class="co">## [[1]]$`h-1`</span></span>
-<span><span class="co">## {</span></span>
-<span><span class="co">##     df &lt;- data.userlogs.raw %&gt;% select(modality, duration) %&gt;% </span></span>
-<span><span class="co">##         mutate(duration = duration)</span></span>
-<span><span class="co">## }</span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## </span></span>
-<span><span class="co">## [[2]]</span></span>
-<span><span class="co">## [[2]]$`h-1`</span></span>
-<span><span class="co">## {</span></span>
-<span><span class="co">##     df &lt;- data.userlogs.raw %&gt;% select(modality, duration) %&gt;% </span></span>
-<span><span class="co">##         mutate(duration = log(duration))</span></span>
-<span><span class="co">## }</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="example-2-another-branch-within-a-function">Example 2: Another branch within a function<a class="anchor" aria-label="anchor" href="#example-2-another-branch-within-a-function"></a>
 </h2>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Recall the hurricane example from the <a href="https://mucollective.github.io/multiverse/">README</a>. In that
+<p>Recall the hurricane example from the <a href="https://abhsarma.github.io/multiverse/">README</a>. In that
 example, the researchers are faced with the decision of which hurricanes
 to exclude as outliers. They decide to exclude the two hurricanes which
 have caused the most deaths. However, there may be other possible ways
@@ -342,6 +320,9 @@ of removing outliers based on extreme number of deaths:</p>
 </ul>
 <p>this decision node in a multiverse analysis can thus be declared
 as:</p>
+<p><text>:23:0: unexpected end of input 21: “most_extreme” ~ name !=
+“Katrina”, 22: “two_most_extreme” ~ !(name %in% c(“Katrina”, “Audrey”))
+^parse(text = input)</text></p>
 <pre><code>```{multiverse default-m-2, inside = M}
 # here we just create the variable `df` in the multiverse
 df = data("hurricane")
@@ -370,14 +351,8 @@ df.filtered = hurricane %&gt;%
 ```</code></pre>
 <p>We can inspect the multiverse object to see our declared analysis
 paths:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 3 × 6</span></span></span>
-<span><span class="co">##   .universe death_outliers   .parameter_assignment .code        .results .errors</span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;list&gt;</span> </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 no_exclusion     <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         2 most_extreme     <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span>         3 two_most_extreme <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span></span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="example-3-beware-of-the-flexibility">Example 3: Beware of the flexibility<a class="anchor" aria-label="anchor" href="#example-3-beware-of-the-flexibility"></a>
@@ -386,6 +361,9 @@ paths:</p>
 use <code><a href="../reference/branch.html">branch()</a></code> to replace sub-expressions in R with multiple
 alternative subexpressions. For instance, the previous example could
 have been re-written as:</p>
+<p><text>:6:0: unexpected end of input 4: “most_extreme” ~ filter(name
+!= “Katrina”), 5: “two_most_extreme” ~ filter(!(name %in% c(“Katrina”,
+“Audrey”))) ^parse(text = input)</text></p>
 <pre><code>```{multiverse default-m-3, inside = M}
 # here, we perform a `filter` operation in the multiverse
 df.filtered = hurricane_data %&gt;%
@@ -418,7 +396,7 @@ based on the options).</p>
 <div class="section level2">
 <h2 id="example-4-variable-assignment-inside-a-branch-statement">Example 4: Variable assignment inside a branch statement<a class="anchor" aria-label="anchor" href="#example-4-variable-assignment-inside-a-branch-statement"></a>
 </h2>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>There may be scenarios where you want to assign a value to a variable
 in a branch statement. The simplest example for this would be:</p>
@@ -433,14 +411,8 @@ branch(variable_declaration,
 not able to parse the expression for each option. The solution is to
 enclose the declaration within curly braces: <code>{</code> and
 <code>}</code> as shown below:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="op">{</span></span>
-<span>    <span class="va">x</span> <span class="op">=</span> <span class="fl">1</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="op">{</span></span>
-<span>    <span class="va">x</span> <span class="op">=</span> <span class="fl">2</span></span>
-<span><span class="op">}</span></span></code></pre></div>
+<p><text>:4:0: unexpected end of input 2: “first_option” ~ { x = 1 }, 3:
+“second_option” ~ { x = 2 } ^parse(text = input)</text></p>
 <pre><code>```{multiverse default-m-6, inside = M}
 # do not do this
 branch(variable_declaration,
@@ -452,13 +424,15 @@ branch(variable_declaration,
 <div class="section level2">
 <h2 id="example-5-a-branch-as-a-function">Example 5: A branch as a function<a class="anchor" aria-label="anchor" href="#example-5-a-branch-as-a-function"></a>
 </h2>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Say we are not familiar with R’s tidyverse packages and it’s style of
 writing code. An alternate way of declaring a branch for transforming
 the <code>duration</code> variable in the analysis would be to use two
 separate functions for the transformation depending on which universe
 one is.</p>
+<p><text>:1:32: unexpected ‘,’ 1: “log-transformed” ~ log, ^parse(text =
+input)</text></p>
 <pre><code>```{multiverse default-m-7, inside = M}
 duration &lt;- branch(data_trans,
         "log-transformed" ~ log,
@@ -466,17 +440,11 @@ duration &lt;- branch(data_trans,
     )(data.userlogs.raw$duration)
 ```</code></pre>
 <p>Then we execute the multiverse and inspect the results:</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/execute.html">execute_multiverse</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>transformed_duration <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">.results</span>, <span class="st">"duration"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 2 × 7</span></span></span>
-<span><span class="co">##   .universe data_trans      .parameter_assignment .code        .results .errors</span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;list&gt;</span> </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 log-transformed <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         2 un-transformed  <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 1 more variable: transformed_duration &lt;list&gt;</span></span></span></code></pre>
 <p>As you can see, this creates, in each universe within the multiverse,
 a vector named <code>duration</code> which is either un-transformed or
 log-transformed. However, this suffers from being slightly unintuitive
@@ -485,8 +453,10 @@ here is that the entire <code>branch(...)</code> gets replaced with
 either <code><a href="https://rdrr.io/r/base/Log.html" class="external-link">log()</a></code> or <code><a href="https://rdrr.io/r/base/identity.html" class="external-link">identity()</a></code> within a given
 universe.</p>
 <p>A more readable pattern might be:</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><text>:1:28: unexpected ‘,’ 1: “log-transformed” ~ log, ^parse(text =
+input)</text></p>
 <pre><code>```{multiverse default-m-8, inside = M}
 duration_transform = branch(data_trans,
     "log-transformed" ~ log,
@@ -497,23 +467,13 @@ duration = duration_transform(data.userlogs.raw$duration)
 ```</code></pre>
 <p>Next, we execute and inspect the results. Again, this alternate
 calculation also leads to the same result.</p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/execute.html">execute_multiverse</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span> transformed_duration <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">.results</span>, <span class="st">"duration"</span> <span class="op">)</span> <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">unnest</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">transformed_duration</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 6 × 7</span></span></span>
-<span><span class="co">##   .universe data_trans      .parameter_assignment .code        .results .errors</span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;list&gt;</span> </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 log-transformed <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         1 log-transformed <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span>         1 log-transformed <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span>         1 log-transformed <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">5</span>         1 log-transformed <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">6</span>         1 log-transformed <span style="color: #949494;">&lt;named list [1]&gt;</span>      <span style="color: #949494;">&lt;named list&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>    <span style="color: #949494;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 1 more variable: transformed_duration &lt;dbl&gt;</span></span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="example-6-defining-parameters-separately">Example 6: Defining parameters separately<a class="anchor" aria-label="anchor" href="#example-6-defining-parameters-separately"></a>
@@ -523,7 +483,7 @@ declared. Here, we explore whether different ways of data transformation
 calculating confidence intervals impact the results. We consider two
 ways of calculating confidence intervals: the t-test and Bootstrapped
 CIs.</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">boot</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/" class="external-link">broom</a></span><span class="op">)</span></span>
 <span><span class="va">samplemean</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">d</span><span class="op">)</span> <span class="op">{</span><span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">d</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">}</span></span>
@@ -545,6 +505,8 @@ variable and use the variable in your code. For example, in the next
 example, we declare <em>two different branches</em> for data
 transformation, data modeling and data presentation respectively. We
 also define any necessary functions along the way.</p>
+<p><text>:1:28: unexpected ‘,’ 1: “log-transformed” ~ log, ^parse(text =
+input)</text></p>
 <pre><code>```{multiverse default-m-9, inside = M}
 transform_fun &lt;- branch(data_trans,
     "log-transformed" ~ log,
@@ -574,14 +536,14 @@ df &lt;- df %&gt;%
 ```</code></pre>
 <p>We then write the analysis and use those variables to indicate
 branches in our analysis within the multiverse.</p>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/execute.html">execute_multiverse</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
 <p>To see the results of using branches, we plot a part of this
 multiverse. We see the different transformations (no transformations in
 the right column and log-transform in the left column). Each row shows
 the different data presentation branches by presenting different
 confidence levels.</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>df <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">.results</span>, <span class="st">"df"</span> <span class="op">)</span> <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">unnest</a></span><span class="op">(</span> cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span> <span class="op">)</span>  <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -603,13 +565,6 @@ confidence levels.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_errorbarh</a></span><span class="op">(</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">conf.low</span>, xmax <span class="op">=</span> <span class="va">conf.high</span>, y <span class="op">=</span> <span class="va">modality.f</span><span class="op">)</span>, height <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span><span class="va">.</span> <span class="op">~</span> <span class="va">data_trans</span>, scales <span class="op">=</span> <span class="st">"free"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Warning: `geom_errobarh()` was deprecated in ggplot2 4.0.0.</span></span>
-<span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Please use the `orientation` argument of `geom_errorbar()` instead.</span></span>
-<span><span class="co">## <span style="color: #555555;">This warning is displayed once every 8 hours.</span></span></span>
-<span><span class="co">## <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">## <span style="color: #555555;">generated.</span></span></span></code></pre>
-<pre><code><span><span class="co">## `height` was translated to `width`.</span></span></code></pre>
-<p><img src="branch_files/figure-html/unnamed-chunk-17-1.png" width="768"></p>
 </div>
 <div class="section level2">
 <h2 id="example-7-parameters-can-be-re-used-and-alternate-ways-of-declaring-the-same-branch">Example 7: Parameters can be re-used (and alternate ways of
@@ -637,7 +592,7 @@ choice of model with a single analysis parameter: model. We insert two
 <code><a href="../reference/branch.html">branch()</a></code> statements using this parameter, one to set the
 variable transformation and one to set the family.</p>
 <p>This may be implemented as such:</p>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M.1</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code>```{multiverse label = variable_definitions, inside = M.1}
 fit &lt;- glm(branch(model,
@@ -649,7 +604,7 @@ fit &lt;- glm(branch(model,
         "poisson" ~ poisson
     ), data = df.filtered)
 ```</code></pre>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M.2</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>However, we can also write this as such:</p>
 <pre><code>```{multiverse label = variable_definitions, inside = M.2}
@@ -674,7 +629,7 @@ declare them in this manner. However, this does not apply to continuous
 variables as declaring all possible values would be painstakingly
 difficult. Hence we provide a alternate way of declaring branches where
 the parameter takes a continuous sequence of values.</p>
-<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code>```{multiverse default-m-10, inside = M}
 set.seed(branch(seed, .options = 1:25))
@@ -687,11 +642,11 @@ m &lt;- lm(y ~ x1+ x2)
 
 intervals &lt;- broom::tidy(m, conf.int = TRUE)
 ```</code></pre>
-<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/execute.html">execute_multiverse</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
 <p>We then plot the estimates from the multiverse to see if we obtain
 the correct results:</p>
-<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>df <span class="op">=</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span><span class="va">.results</span>, <span class="st">"intervals"</span> <span class="op">)</span> <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">unnest</a></span><span class="op">(</span> cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span> <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -702,11 +657,6 @@ the correct results:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span> breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">25</span>, by <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Universe (i.e. the seed parameter)"</span>, y <span class="op">=</span> <span class="st">"Model Parameter Values"</span>, title <span class="op">=</span> <span class="st">"Estimates with 95% confidence intervals"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Warning in fortify(data, ...): Arguments in `...` must be used.</span></span>
-<span><span class="co">## <span style="color: #BB0000;">✖</span> Problematic argument:</span></span>
-<span><span class="co">## <span style="color: #00BBBB;">•</span> alpha = 0.5</span></span>
-<span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Did you misspell an argument name?</span></span></code></pre>
-<p><img src="branch_files/figure-html/unnamed-chunk-22-1.png" width="768"></p>
 <p><strong>Note</strong>: in this vignette we used the script-oriented
 <code><a href="../reference/inside.html">inside()</a></code> function for implementing the multiverse. However,
 we can implement the exact same multiverse in RMarkdown using the
@@ -725,7 +675,7 @@ to predict the variable <code>score</code> based on the measures
 <code>pretest1</code>, <code>pretest2</code>,
 <code>reaction_time</code>, <code>HR</code> (heart rate) and
 <code>fatigue</code>.</p>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># a random simulated dataset</span></span>
@@ -745,6 +695,8 @@ not include an interaction term for two of the variables. While one way
 of defining such a multiverse is through the use of the conditional
 operator (see <code><a href="../articles/conditions.html">vignette("conditions")</a></code>, this can also be
 defined using nested branch statements:</p>
+<p><text>:5:65: unexpected ‘,’ 4: “no” ~ reaction_time + HR) + 5:
+fatigue, data = df, family = “gaussian”), ^parse(text = input)</text></p>
 <pre><code>```{multiverse default-m-11, inside = M}
 fit = branch(model, 
          "normal" ~ glm(log(score) ~ pretest1 + pretest2 + 
@@ -768,29 +720,14 @@ nested branch statements result in asymmetric trees such as the one
 above, we do not get the correct output. Until we fix this issue, we
 resort to providing the user with a warning whenever such potentially
 asymmetric trees are detected:</p>
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 4 × 7</span></span></span>
-<span><span class="co">##   .universe model  interaction .parameter_assignment .code            .results</span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 normal yes         <span style="color: #949494;">&lt;named list [2]&gt;</span>      <span style="color: #949494;">&lt;named list [1]&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         2 normal no          <span style="color: #949494;">&lt;named list [2]&gt;</span>      <span style="color: #949494;">&lt;named list [1]&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span>         3 gamma  yes         <span style="color: #949494;">&lt;named list [2]&gt;</span>      <span style="color: #949494;">&lt;named list [1]&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span>         4 gamma  no          <span style="color: #949494;">&lt;named list [2]&gt;</span>      <span style="color: #949494;">&lt;named list [1]&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 1 more variable: .errors &lt;list&gt;</span></span></span></code></pre>
 <p>The solution, which is essentially a workaround is to remove
 duplicates, <em>upon verification</em> at the post-processing stage (and
 we can then safely ignore the warning).</p>
-<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">.universe</span> <span class="op">!=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 3 × 7</span></span></span>
-<span><span class="co">##   .universe model  interaction .parameter_assignment .code            .results</span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 normal yes         <span style="color: #949494;">&lt;named list [2]&gt;</span>      <span style="color: #949494;">&lt;named list [1]&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         2 normal no          <span style="color: #949494;">&lt;named list [2]&gt;</span>      <span style="color: #949494;">&lt;named list [1]&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span>         3 gamma  yes         <span style="color: #949494;">&lt;named list [2]&gt;</span>      <span style="color: #949494;">&lt;named list [1]&gt;</span> <span style="color: #949494;">&lt;env&gt;</span>   </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 1 more variable: .errors &lt;list&gt;</span></span></span></code></pre>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
@@ -803,7 +740,7 @@ we can then safely ignore the warning).</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

@@ -7,9 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Declaring conditions in the multiverse • multiverse</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/Nunito_Sans-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Georgia-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Nunito_Sans-0.4.10/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
@@ -23,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multiverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +53,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/MUCollective/multiverse/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/abhsarma/multiverse/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -72,9 +71,9 @@
                         <h4 data-toc-skip class="author">Abhraneel
 Sarma</h4>
             
-            <h4 data-toc-skip class="date">2025-10-22</h4>
+            <h4 data-toc-skip class="date">2026-12-04</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/MUCollective/multiverse/blob/HEAD/vignettes/conditions.Rmd" class="external-link"><code>vignettes/conditions.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/abhsarma/multiverse/blob/HEAD/vignettes/conditions.Rmd" class="external-link"><code>vignettes/conditions.Rmd</code></a></small>
       <div class="d-none name"><code>conditions.Rmd</code></div>
     </div>
 
@@ -88,7 +87,7 @@ Sarma</h4>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://broom.tidymodels.org/" class="external-link">broom</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gganimate.com" class="external-link">gganimate</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://wilkelab.org/cowplot/" class="external-link">cowplot</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mucollective.github.io/multiverse/">multiverse</a></span><span class="op">)</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://abhsarma.github.io/multiverse/">multiverse</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="the-data">The data<a class="anchor" aria-label="anchor" href="#the-data"></a>
 </h2>
@@ -188,6 +187,10 @@ the %when% operator as:</p>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 <p>In <code>multiverse code chunks</code> conditionals can be declared
 in pretty much the same way:</p>
+<p><text>:11:0: unexpected end of input 9: “mc_option2” %when%
+(cycle_length != “cl_option2”) ~ StartDateofLastPeriod +
+ReportedCycleLength, 10: “mc_option3” ~ StartDateNext) ^parse(text =
+input)</text></p>
 <pre><code>```{multiverse default-m-1, inside = M}
 df &lt;- df_durante  %&gt;%
       mutate( ComputedCycleLength = StartDateofLastPeriod - StartDateofPeriodBeforeLast )  %&gt;%
@@ -221,27 +224,62 @@ the value of “mc_option2” when we filter <code>cycle_length</code> using
 parameter combinations are absent (universes indexed 3 and 5.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 7 × 7</span></span></span>
-<span><span class="co">##   .universe cycle_length menstrual_calculation .parameter_assignment</span></span>
-<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>               </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>         1 cl_option1   mc_option1            <span style="color: #949494;">&lt;named list [2]&gt;</span>     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span>         2 cl_option1   mc_option2            <span style="color: #949494;">&lt;named list [2]&gt;</span>     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span>         3 cl_option1   mc_option3            <span style="color: #949494;">&lt;named list [2]&gt;</span>     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span>         4 cl_option2   mc_option1            <span style="color: #949494;">&lt;named list [2]&gt;</span>     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">5</span>         5 cl_option2   mc_option3            <span style="color: #949494;">&lt;named list [2]&gt;</span>     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">6</span>         6 cl_option3   mc_option2            <span style="color: #949494;">&lt;named list [2]&gt;</span>     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">7</span>         7 cl_option3   mc_option3            <span style="color: #949494;">&lt;named list [2]&gt;</span>     </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 3 more variables: .code &lt;list&gt;, .results &lt;list&gt;, .errors &lt;list&gt;</span></span></span></code></pre>
+</div>
+<div class="section level4">
+<h4 id="the-branch_assert-function">The <code>branch_assert()</code> function<a class="anchor" aria-label="anchor" href="#the-branch_assert-function"></a>
+</h4>
+<p>The same can be performed with the <code>branch_assert()</code>
+function. The benefit of using this is that within the branch assert
+function, the user can specify any logical operation.</p>
+<p>For eg: the above logical operations can be specified as:
+<code>branch_assert((menstrual_calculation != "mc_option1" | cycle_length != "cl_option3"))</code></p>
+<p>Both these operations have the same result, but the first may not be
+as easily interpretable. We specify the conditionals using the
+<code>branch_assert()</code> function in our example as:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>    <span class="fu">branch_assert</span><span class="op">(</span> <span class="op">(</span><span class="va">menstrual_calculation</span> <span class="op">!=</span> <span class="st">"mc_option1"</span> <span class="op">|</span> <span class="op">(</span><span class="va">cycle_length</span> <span class="op">!=</span> <span class="st">"cl_option3"</span><span class="op">)</span><span class="op">)</span> <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>    <span class="fu">branch_assert</span><span class="op">(</span> <span class="op">(</span><span class="va">menstrual_calculation</span> <span class="op">!=</span> <span class="st">"mc_option2"</span> <span class="op">|</span> <span class="op">(</span><span class="va">cycle_length</span> <span class="op">!=</span> <span class="st">"cl_option2"</span><span class="op">)</span><span class="op">)</span> <span class="op">)</span></span></code></pre></div>
+<p>Using the <code>branch_assert()</code>, we can perform the exact same
+analysis:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/inside.html">inside</a></span><span class="op">(</span><span class="va">M</span>, <span class="op">{</span></span>
+<span>    <span class="va">df.2</span> <span class="op">&lt;-</span> <span class="va">df_durante</span>  <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>        <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span> ComputedCycleLength <span class="op">=</span> <span class="va">StartDateofLastPeriod</span> <span class="op">-</span> <span class="va">StartDateofPeriodBeforeLast</span> <span class="op">)</span>  <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>        <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span> <span class="fu"><a href="../reference/branch.html">branch</a></span><span class="op">(</span><span class="va">cycle_length</span>,</span>
+<span>            <span class="st">"cl_option1"</span> <span class="op">~</span> <span class="cn">TRUE</span>,</span>
+<span>            <span class="st">"cl_option2"</span> <span class="op">~</span> <span class="va">ComputedCycleLength</span> <span class="op">&gt;</span> <span class="fl">25</span> <span class="op">&amp;</span> <span class="va">ComputedCycleLength</span> <span class="op">&lt;</span> <span class="fl">35</span>,</span>
+<span>            <span class="st">"cl_option3"</span> <span class="op">~</span> <span class="va">ReportedCycleLength</span> <span class="op">&gt;</span> <span class="fl">25</span> <span class="op">&amp;</span> <span class="va">ReportedCycleLength</span> <span class="op">&lt;</span> <span class="fl">35</span></span>
+<span>        <span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>        <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>NextMenstrualOnset <span class="op">=</span> <span class="fu"><a href="../reference/branch.html">branch</a></span><span class="op">(</span><span class="va">menstrual_calculation</span>,</span>
+<span>            <span class="st">"mc_option1"</span> <span class="op">~</span> <span class="va">StartDateofLastPeriod</span> <span class="op">+</span> <span class="va">ComputedCycleLength</span>,</span>
+<span>            <span class="st">"mc_option2"</span> <span class="op">~</span> <span class="va">StartDateofLastPeriod</span> <span class="op">+</span> <span class="va">ReportedCycleLength</span>,</span>
+<span>            <span class="st">"mc_option3"</span> <span class="op">~</span> <span class="va">StartDateNext</span><span class="op">)</span></span>
+<span>        <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>        <span class="fu">branch_assert</span><span class="op">(</span> <span class="op">(</span><span class="va">menstrual_calculation</span> <span class="op">!=</span> <span class="st">"mc_option1"</span> <span class="op">|</span> <span class="op">(</span><span class="va">cycle_length</span> <span class="op">!=</span> <span class="st">"cl_option3"</span><span class="op">)</span><span class="op">)</span> <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>        <span class="fu">branch_assert</span><span class="op">(</span> <span class="op">(</span><span class="va">menstrual_calculation</span> <span class="op">!=</span> <span class="st">"mc_option2"</span> <span class="op">|</span> <span class="op">(</span><span class="va">cycle_length</span> <span class="op">!=</span> <span class="st">"cl_option2"</span><span class="op">)</span><span class="op">)</span> <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<p>As we can see, this results in the same multiverse, where universes
+indexed 3 and 5 are not compatible.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="implementing-conditions-in-a-complete-analysis">Implementing conditions in a complete analysis<a class="anchor" aria-label="anchor" href="#implementing-conditions-in-a-complete-analysis"></a>
 </h2>
 <p>Specifying these conditions allows us to exclude inconsistent
-combinations from our analyses. Let’s update the example from <a href="https://mucollective.github.io/multiverse/">home page</a> by
-including these conditions:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+combinations from our analyses. Let’s update the example from <a href="https://abhsarma.github.io/multiverse/">home page</a> by including
+these conditions:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="../reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><text>:31:0: unexpected end of input 29: “rs_option2” ~
+factor(ifelse(Relationship==1, ‘Single’, ‘Relationship’)), 30:
+“rs_option3” ~ factor(ifelse(Relationship==1, ‘Single’,
+ifelse(Relationship==3 | Relationship==4, ‘Relationship’, NA))) )
+^parse(text = input)</text></p>
 <pre><code>```{multiverse default-m-2, inside = M, echo = FALSE}
 df &lt;- df_durante  %&gt;%
   mutate( ComputedCycleLength = StartDateofLastPeriod - StartDateofPeriodBeforeLast )  %&gt;%
@@ -277,11 +315,10 @@ df &lt;- df_durante  %&gt;%
   )
 ```</code></pre>
 <p>After excluding the inconsistent choice combinations,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>270</mn><mo>−</mo><mn>2</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>210</mn></mrow><annotation encoding="application/x-tex">270 − 2 \times (5 \times 1 \times 3 \times 1 \times 2) = 210</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>270</mn><mo>−</mo><mn>2</mn><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>210</mn></mrow><annotation encoding="application/x-tex">270 − 2 \times (5 \times 1 \times 3 \times 1 \times 2) = 210</annotation></semantics></math>
 choice combinations remain:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/accessors.html">expand</a></span><span class="op">(</span><span class="va">M</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] 210</span></span></code></pre>
 <p>Now, we’ve created the complete multiverse that was presented as
 example #2 from Steegen et al.’s paper.</p>
 </div>
@@ -296,7 +333,7 @@ example #2 from Steegen et al.’s paper.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

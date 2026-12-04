@@ -1,14 +1,42 @@
 .navbar {
-  height: 80px !important;
+  min-height: 80px !important;
   background-color: #F6F6F6 !important;
 }
 
-.row>main, .row>aside {
+/* keep the navbar visible while scrolling (pkgdown's headroom.js slides it out of view) */
+.headroom,
+.headroom--unpinned {
+  transform: none !important;
+}
+
+/* keep the navbar visible while scrolling (pkgdown's headroom.js slides it out of view) */
+.headroom,
+.headroom--unpinned {
+  transform: none !important;
+}
+
+.row>main {
   margin-top: 48px !important;
+}
+
+.row>aside {
+  margin-top: 120px !important;
+}
+
+/* keep the right-hand sidebar (links, TOC) in view while scrolling */
+@media (min-width: 768px) {
+  .row>aside {
+    position: sticky !important;
+    top: 80px;                      /* clears the 80px fixed navbar */
+    align-self: flex-start;          /* don't stretch to the row's full height, or sticky has no room to move */
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
 }
 
 h1 {
   margin-top: 2em !important;
+  font-weight: 600;
 }
 
 h2, h3, h4, h5, h6 {

@@ -7,15 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Create multiverse analysis in R • multiverse</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/Nunito_Sans-0.4.10/font.css" rel="stylesheet">
-<link href="deps/Georgia-0.4.10/font.css" rel="stylesheet">
+<link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Nunito_Sans-0.4.10/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="Create multiverse analysis in R">
-<meta name="description" content="Implement multiverse style analyses (Steegen S., Tuerlinckx F, Gelman A., Vanpaemal, W., 2016) &lt;doi:10.1177/1745691616658637&gt; to show the robustness of statistical inference. Multiverse analysis is a philosophy of statistical reporting where paper authors report the outcomes of many different statistical analyses in order to show how fragile or robust their findings are. The multiverse package (Sarma A., Kale A., Moon M., Taback N., Chevalier F., Hullman J., Kay M., 2021) &lt;doi:10.31219/osf.io/yfbwm&gt; allows users to concisely and flexibly implement multiverse-style analysis, which involve declaring alternate ways of performing an analysis step, in R and R Notebooks.">
-<meta property="og:description" content="Implement multiverse style analyses (Steegen S., Tuerlinckx F, Gelman A., Vanpaemal, W., 2016) &lt;doi:10.1177/1745691616658637&gt; to show the robustness of statistical inference. Multiverse analysis is a philosophy of statistical reporting where paper authors report the outcomes of many different statistical analyses in order to show how fragile or robust their findings are. The multiverse package (Sarma A., Kale A., Moon M., Taback N., Chevalier F., Hullman J., Kay M., 2021) &lt;doi:10.31219/osf.io/yfbwm&gt; allows users to concisely and flexibly implement multiverse-style analysis, which involve declaring alternate ways of performing an analysis step, in R and R Notebooks.">
+<meta name="description" content="Implement multiverse style analyses (Steegen S., Tuerlinckx F, Gelman A., Vanpaemal, W., 2016) &lt;doi:10.1177/1745691616658637&gt; to show the robustness of statistical inference. Multiverse analysis is a philosophy of statistical reporting where paper authors report the outcomes of many different statistical analyses in order to show how fragile or robust their findings are. The multiverse package (Sarma A., Kale A., Moon M., Taback N., Chevalier F., Hullman J., Kay M., 2023) &lt;doi:10.1145/3544548.3580726&gt; allows users to concisely and flexibly implement multiverse-style analysis, which involve declaring alternate ways of performing an analysis step, in R and R Notebooks.">
+<meta property="og:description" content="Implement multiverse style analyses (Steegen S., Tuerlinckx F, Gelman A., Vanpaemal, W., 2016) &lt;doi:10.1177/1745691616658637&gt; to show the robustness of statistical inference. Multiverse analysis is a philosophy of statistical reporting where paper authors report the outcomes of many different statistical analyses in order to show how fragile or robust their findings are. The multiverse package (Sarma A., Kale A., Moon M., Taback N., Chevalier F., Hullman J., Kay M., 2023) &lt;doi:10.1145/3544548.3580726&gt; allows users to concisely and flexibly implement multiverse-style analysis, which involve declaring alternate ways of performing an analysis step, in R and R Notebooks.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -25,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="index.html">multiverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,7 +55,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/MUCollective/multiverse/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/abhsarma/multiverse/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -82,7 +81,7 @@
 <p>To install the latest development version from GitHub, you can use these R commands:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"mucollective/multiverse"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"abhsarma/multiverse"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
@@ -94,7 +93,7 @@
 <li>How conditions and dependencies can be declared in <code>multiverse</code>; conditions can be used to state when two steps in a multiverse are incompatible with one another. See <code><a href="articles/conditions.html">vignette("conditions")</a></code>.</li>
 <li>How multiverse results can be extracted and visualised. . See <code><a href="articles/visualising-multiverse.html">vignette("visualising-multiverse")</a></code>.</li>
 </ul>
-<p>We also implement a series of end-to-end multiverse implementations using this package to demonstrate how it might be used (which can be found in the package <a href="https://mucollective.github.io/multiverse/">vignettes</a>):</p>
+<p>We also implement a series of end-to-end multiverse implementations using this package to demonstrate how it might be used (which can be found in the package <a href="https://abhsarma.github.io/multiverse/">vignettes</a>):</p>
 <ul>
 <li>Steegen et al.’s <a href="https://doi.org/10.1177/1745691616658637" class="external-link">original multiverse analysis</a> of the paper <a href="https://doi.org/10.1177/0956797612466416" class="external-link">The fluctuating female vote: Politics, religion, and the ovulatory cycle</a>; can also be found <strong>below</strong>.</li>
 <li>Simonsohn et al.’s <a href="http://dx.doi.org/10.2139/ssrn.2694998" class="external-link">specification curve analysis</a> of the paper <a href="https://doi.org/10.1073/pnas.1402786111" class="external-link">Female hurricanes are deadlier than male hurricanes</a>
@@ -108,7 +107,7 @@
 </h2>
 <p>In this document, we outline an initial approach to conducting a multiverse analysis in R. We will show how our package can be used to perform the multiverse analysis outlined by Simohnsohn et al. in <a href="http://dx.doi.org/10.2139/ssrn.2694998" class="external-link">Specification Curve: Descriptive and Inferential Statistics on All Reasonable Specifications</a> where they reanalysed the study titled <a href="https://doi.org/10.1073/pnas.1402786111" class="external-link">Female hurricanes are deadlier than male hurricanes</a>.</p>
 <p>Before we dive into the analysis, it might be helpful to establish a terminology to help describe the steps that go into creating a multiverse analysis. We adopt the “tree of analysis” metaphor (see Figure below): “an analysis proceeds from top to bottom, and each branching represents a choice between different analysis options”.</p>
-<p><img src="reference/figures/00-reporting-strategies.png" width="60%"></p>
+<p><img src="reference/figures/00-reporting-strategies.png" alt="" width="60%"></p>
 <p>In this terminology:</p>
 <ul>
 <li>a <em>parameter</em> represents a node in the tree that has more than one child—a point in the analysis where the analyst must decide between reasonable alternatives</li>
@@ -124,7 +123,7 @@
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"hurricane"</span><span class="op">)</span></span>
 <span><span class="va">hurricane_data</span> <span class="op">&lt;-</span> <span class="va">hurricane</span> <span class="op">|&gt;</span></span>
 <span>    <span class="co"># rename some variables</span></span>
-<span>    <span class="fu">rename</span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span></span>
 <span>        year <span class="op">=</span> <span class="va">Year</span>,</span>
 <span>        name <span class="op">=</span> <span class="va">Name</span>,</span>
 <span>        dam <span class="op">=</span> <span class="va">NDAM</span>,</span>
@@ -137,7 +136,7 @@
 <span>    <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="co"># create new variables</span></span>
 <span>    <span class="co"># which are relevant later on</span></span>
-<span>    <span class="fu">mutate</span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>        post <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">year</span><span class="op">&gt;</span><span class="fl">1979</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>,</span>
 <span>        zcat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">category</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>        zpressure <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">pressure</span><span class="op">)</span>,</span>
@@ -170,8 +169,8 @@
 <p>The following code block contains the steps involved in implementing the original analysis:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df.filtered</span> <span class="op">=</span> <span class="va">hurricane_data</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">name</span> <span class="op">!=</span> <span class="st">"Katrina"</span> <span class="op">&amp;</span> <span class="va">name</span> <span class="op">!=</span> <span class="st">"Audrey"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">mutate</span><span class="op">(</span>zpressure <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">pressure</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">name</span> <span class="op">!=</span> <span class="st">"Katrina"</span> <span class="op">&amp;</span> <span class="va">name</span> <span class="op">!=</span> <span class="st">"Audrey"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>zpressure <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">pressure</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span></span>
 <span>  <span class="va">death</span> <span class="op">~</span> <span class="va">masfem</span> <span class="op">*</span> <span class="va">dam</span> <span class="op">+</span> <span class="va">masfem</span> <span class="op">*</span> <span class="va">zpressure</span>,</span>
@@ -180,16 +179,16 @@
 <span><span class="op">)</span></span></code></pre></div>
 <p>The result below indicates that there is a small but positive effect of <code>masfem</code> (femininity of the name of a hurricane) on <code>deaths</code>, when controlled for damages. This appears to support the original hypothesis.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">tidy</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">term</span> <span class="op">!=</span> <span class="st">"(Intercept)"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_vline</span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_pointinterval</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">estimate</span>, y <span class="op">=</span> <span class="va">term</span>, xmin <span class="op">=</span> <span class="va">estimate</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span><span class="fl">0.025</span><span class="op">)</span><span class="op">*</span><span class="va">std.error</span>, xmax <span class="op">=</span> <span class="va">estimate</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span><span class="op">*</span><span class="va">std.error</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_minimal</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">term</span> <span class="op">!=</span> <span class="st">"(Intercept)"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, color <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_pointinterval</span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">estimate</span>, y <span class="op">=</span> <span class="va">term</span>, xmin <span class="op">=</span> <span class="va">estimate</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span><span class="fl">0.025</span><span class="op">)</span><span class="op">*</span><span class="va">std.error</span>, xmax <span class="op">=</span> <span class="va">estimate</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span><span class="op">*</span><span class="va">std.error</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <figure><img src="reference/figures/universe-summary-1.png" alt="results from a single analysis: point estimates and 95% confidence intervals of all the coefficients of the predictors"><figcaption aria-hidden="true">
 results from a single analysis: point estimates and 95% confidence intervals of all the coefficients of the predictors
 </figcaption></figure><p>However, the original analysis involved at least four analysis decisions (A-D), and at each decision point (node) alternative choices may have led to a different result. These decisions are highlighted in the figure below:</p>
-<p><img src="reference/figures/00-default-analysis.png" width="90%"></p>
+<p><img src="reference/figures/00-default-analysis.png" alt="" width="90%"></p>
 <p>Several subsequent studies, each proposing a different analysis strategy, found no presence of such an effect, suggesting that the original finding may have been a result of a idiosyncratic combination of analysis choices. Data analysis can often involve several decisions involving two or more options. In most statistical analysis, these decisions are taken by the researcher based on some reasonable justification. However, for several decisions, there can be more than one reasonable option to choose from. A multiverse analysis makes all such decisions explicit and conducts the complete analysis for all combinations of options (of each decision). Below, we use this analysis as an example of how a single analysis can be extended to a multiverse analysis.</p>
 </div>
 </div>
@@ -200,7 +199,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <p>The first step is to load the library and define a <em>new multiverse</em>, which is the variable <code>M</code>. We will use this multiverse object to create a set of universes, each representing a different way of analysing our data.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#load the library</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mucollective.github.io/multiverse/">multiverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://abhsarma.github.io/multiverse/">multiverse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co">#create multiverse object</span></span>
 <span><span class="va">M</span> <span class="op">=</span> <span class="fu"><a href="reference/multiverse.html">multiverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -218,7 +217,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <div class="section level4">
 <h4 id="multiverse-code-blocks">Multiverse code blocks<a class="anchor" aria-label="anchor" href="#multiverse-code-blocks"></a>
 </h4>
-<p>RMarkdown <a href="https://bookdown.org/yihui/rmarkdown/language-engines.html" class="external-link">supports languages other than R</a> and these languages have dedicated code blocks. We extend this by providing <a href="https://mucollective.github.io/multiverse/articles/multiverse-in-rmd.html"><em>multiverse code blocks</em></a> which can be used instead of the regular <code>r</code> code block to write code inside a multiverse object (see  for more details on using the multiverse code blocks with RMarkdown). A <em>multiverse code block</em> is a custom engine designed to work with the <code>multiverse</code> package, to implement the multiverse analyses. This allows you to write more concise code and is more consistent with the interactive programming interface of RStudio. Below we show how code can be implemented using the <em>multiverse code block:</em> (<strong><em>Note: if you are using an RScript or the R console, please skip to the next section as executing the code below will throw an error</em></strong>)</p>
+<p>RMarkdown <a href="https://bookdown.org/yihui/rmarkdown/language-engines.html" class="external-link">supports languages other than R</a> and these languages have dedicated code blocks. We extend this by providing <a href="https://abhsarma.github.io/multiverse/articles/multiverse-in-rmd.html"><em>multiverse code blocks</em></a> which can be used instead of the regular <code>r</code> code block to write code inside a multiverse object (see  for more details on using the multiverse code blocks with RMarkdown). A <em>multiverse code block</em> is a custom engine designed to work with the <code>multiverse</code> package, to implement the multiverse analyses. This allows you to write more concise code and is more consistent with the interactive programming interface of RStudio. Below we show how code can be implemented using the <em>multiverse code block:</em> (<strong><em>Note: if you are using an RScript or the R console, please skip to the next section as executing the code below will throw an error</em></strong>)</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="st">```</span><span class="at">{multiverse default-m-1, inside = M}</span></span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="at"># here we just create the variable </span><span class="st">`</span>df<span class="st">`</span><span class="at"> in the multiverse</span></span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="at">df = hurricane_data</span></span>
@@ -233,7 +232,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="st">```</span></span></code></pre></div>
 <p>The code within the <code>filter</code> function call is written in the <code>multiverse</code> DSL and cannot be executed directly in R. For now, ignore what the <code>branch</code> function does as we will discuss about this in more detail in the next section. When this code is written and executed inside a <em>multiverse code block</em>, it allows the multiverse library to process and compile it to three different analyses.</p>
 <p>We provide the ability to declare multiverse code block as an <em>Addin</em> in RStudio. Users can click on <em>Addins</em> toolbar menu in RStudio (see the image below). This would create a multiverse code block at the location of the cursor in the document.</p>
-<p><img src="reference/figures/01-multiverse-addins.png" width="90%"></p>
+<p><img src="reference/figures/01-multiverse-addins.png" alt="" width="90%"></p>
 <p>Alternately, users can insert a multiverse code block using a keyboard shortcut. Users can create a keyboard shortcut to declare a multiverse code block inside a RMarkdown document through the following steps:</p>
 <ul>
 <li>Tools &gt; Addins &gt; Browse Addins… &gt; Keyboard Shortcuts</li>
@@ -262,7 +261,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <span><span class="co"># how multiple variables can be declared together using the `{}`</span></span>
 <span><span class="fu"><a href="reference/inside.html">inside</a></span><span class="op">(</span><span class="va">M</span>, <span class="op">{</span></span>
 <span>  <span class="va">df.filtered</span> <span class="op">=</span> <span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="reference/branch.html">branch</a></span><span class="op">(</span><span class="va">death_outliers</span>,</span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="reference/branch.html">branch</a></span><span class="op">(</span><span class="va">death_outliers</span>,</span>
 <span>        <span class="st">"no_exclusion"</span> <span class="op">~</span> <span class="cn">TRUE</span>,</span>
 <span>        <span class="st">"most_extreme"</span> <span class="op">~</span> <span class="va">name</span> <span class="op">!=</span> <span class="st">"Katrina"</span>,</span>
 <span>        <span class="st">"two_most_extreme"</span> <span class="op">~</span> <span class="op">!</span><span class="op">(</span><span class="va">name</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Katrina"</span>, <span class="st">"Audrey"</span><span class="op">)</span><span class="op">)</span></span>
@@ -277,7 +276,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <p>After you’ve specified the appropriate boilerplate which is necessary to use the <code>multiverse</code> DSL, the next step is to define our possible alternate analysis paths. The multiverse package includes functions that aim to make it easy to declare multiple alternate choices at each analysis decision point. We do this by enabling analysts to declare code using syntax which is as close to that of a single universe analysis as possible. Consider these first few lines from the transformation code in the single analysis above:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df.filtered</span> <span class="op">=</span> <span class="va">hurricane_data</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">name</span> <span class="op">!=</span> <span class="st">"Katrina"</span> <span class="op">&amp;</span> <span class="va">name</span> <span class="op">!=</span> <span class="st">"Audrey"</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">name</span> <span class="op">!=</span> <span class="st">"Katrina"</span> <span class="op">&amp;</span> <span class="va">name</span> <span class="op">!=</span> <span class="st">"Audrey"</span><span class="op">)</span></span></code></pre></div>
 <p>Here, the researchers are faced with the decision of which hurricanes to exclude as outliers. They decide to exclude the two hurricanes which have caused the most deaths. However, this decision is arbitrary. Why not include all hurricanes? Why not exclude only the one with most deaths? Thus we could have three possible ways of removing outliers based on extreme number of deaths:</p>
 <ul>
 <li>No exclusion</li>
@@ -299,7 +298,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="at">))</span></span>
 <span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="st">```</span></span></code></pre></div>
 <p>The <code>multiverse</code> library then takes this user-declared syntax in the multiverse DSL and and compiles it into three separate, executable R expressions as shown in the figure below:</p>
-<p><img src="reference/figures/02-branch.png" width="90%"></p>
+<p><img src="reference/figures/02-branch.png" alt="" width="90%"></p>
 <p>More details on the <code><a href="reference/branch.html">branch()</a></code> function can be found in the corresponding <code><a href="articles/branch.html">vignette("branch")</a></code>.</p>
 </div>
 </div>
@@ -488,7 +487,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <h2 id="debugging-and-diagnosing-errors">Debugging and Diagnosing Errors<a class="anchor" aria-label="anchor" href="#debugging-and-diagnosing-errors"></a>
 </h2>
 <p>For the default analysis, as it executes in the R environment, users have access to the same set of debugging utilities that R provides. When the user executes the entire multiverse, the library outputs the error message, a traceback—an object containing the entire call stack that caused the error—and the index of the corresponding analysis path in which the error was encountered. The execution of the remaining analysis paths in the multiverse are not halted if any errors are encountered. The traceback is helpful to identify the location of the error, as often R expressions return unidentifiable error messages. <code>execute_universe(&lt;universe ID&gt;)</code> (universe ID are found in the table output by <code><a href="reference/accessors.html">expand()</a></code>, see below) allows analysts to execute a particular analysis path and reproduce errors encountered in the execution of that specific path.</p>
-<p><img src="reference/figures/06-expand.png" width="90%"></p>
+<p><img src="reference/figures/06-expand.png" alt="" width="90%"></p>
 </div>
 <div class="section level2">
 <h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
@@ -514,8 +513,8 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
 <li><a href="https://cloud.r-project.org/package=multiverse" class="external-link">View on CRAN</a></li>
-<li><a href="https://github.com/MUCollective/multiverse/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/MUCollective/multiverse/issues/" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/abhsarma/multiverse/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/abhsarma/multiverse/issues/" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -548,8 +547,8 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/MUCollective/multiverse/actions" class="external-link"><img src="https://github.com/MUCollective/multiverse/workflows/R-CMD-check/badge.svg" alt="R-CMD-check"></a></li>
-<li><a href="https://app.codecov.io/gh/MUCollective/multiverse" class="external-link"><img src="https://codecov.io/gh/MUCollective/multiverse/branch/master/graph/badge.svg?token=LsJtjiw42J" alt="codecov"></a></li>
+<li><a href="https://github.com/abhsarma/multiverse/actions" class="external-link"><img src="https://github.com/abhsarma/multiverse/workflows/R-CMD-check/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://app.codecov.io/gh/abhsarma/multiverse" class="external-link"><img src="https://codecov.io/gh/abhsarma/multiverse/branch/master/graph/badge.svg?token=LsJtjiw42J" alt="codecov"></a></li>
 <li><a href="https://cran.r-project.org/package=multiverse" class="external-link"><img src="https://www.r-pkg.org/badges/version/multiverse" alt="CRAN status"></a></li>
 </ul>
 </div>
@@ -563,7 +562,7 @@ results from a single analysis: point estimates and 95% confidence intervals of 
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>
