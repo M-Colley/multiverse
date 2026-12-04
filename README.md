@@ -1,7 +1,7 @@
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/MUCollective/multiverse/workflows/R-CMD-check/badge.svg)](https://github.com/MUCollective/multiverse/actions)
-[![codecov](https://codecov.io/gh/MUCollective/multiverse/branch/master/graph/badge.svg?token=LsJtjiw42J)](https://app.codecov.io/gh/MUCollective/multiverse)
+[![R-CMD-check](https://github.com/abhsarma/multiverse/workflows/R-CMD-check/badge.svg)](https://github.com/abhsarma/multiverse/actions)
+[![codecov](https://codecov.io/gh/abhsarma/multiverse/branch/master/graph/badge.svg?token=LsJtjiw42J)](https://app.codecov.io/gh/abhsarma/multiverse)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/multiverse)](https://cran.r-project.org/package=multiverse)
 ![Download
@@ -51,7 +51,7 @@ R commands:
 
 ``` r
 install.packages("devtools")
-devtools::install_github("mucollective/multiverse")
+devtools::install_github("abhsarma/multiverse")
 ```
 
 ## Overview
@@ -75,7 +75,7 @@ further information on:
 We also implement a series of end-to-end multiverse implementations
 using this package to demonstrate how it might be used (which can be
 found in the package
-[vignettes](https://mucollective.github.io/multiverse/)):
+[vignettes](https://abhsarma.github.io/multiverse/)):
 
 - Steegen et al.’s [original multiverse
   analysis](https://doi.org/10.1177/1745691616658637) of the paper [The
@@ -115,7 +115,7 @@ multiverse analysis. We adopt the “tree of analysis” metaphor (see
 Figure below): “an analysis proceeds from top to bottom, and each
 branching represents a choice between different analysis options”.
 
-<img src="man/figures/00-reporting-strategies.png" width="60%" />
+<img src="man/figures/00-reporting-strategies.png" alt="" width="60%" />
 
 In this terminology:
 
@@ -244,7 +244,7 @@ However, the original analysis involved at least four analysis decisions
 led to a different result. These decisions are highlighted in the figure
 below:
 
-<img src="man/figures/00-default-analysis.png" width="90%" />
+<img src="man/figures/00-default-analysis.png" alt="" width="90%" />
 
 Several subsequent studies, each proposing a different analysis
 strategy, found no presence of such an effect, suggesting that the
@@ -312,7 +312,7 @@ RMarkdown [supports languages other than
 R](https://bookdown.org/yihui/rmarkdown/language-engines.html) and these
 languages have dedicated code blocks. We extend this by providing
 [*multiverse code
-blocks*](https://mucollective.github.io/multiverse/articles/multiverse-in-rmd.html)
+blocks*](https://abhsarma.github.io/multiverse/articles/multiverse-in-rmd.html)
 which can be used instead of the regular `r` code block to write code
 inside a multiverse object (see \link{multiverse-in-rmd} for more
 details on using the multiverse code blocks with RMarkdown). A
@@ -349,7 +349,7 @@ RStudio. Users can click on *Addins* toolbar menu in RStudio (see the
 image below). This would create a multiverse code block at the location
 of the cursor in the document.
 
-<img src="man/figures/01-multiverse-addins.png" width="90%" />
+<img src="man/figures/01-multiverse-addins.png" alt="" width="90%" />
 
 Alternately, users can insert a multiverse code block using a keyboard
 shortcut. Users can create a keyboard shortcut to declare a multiverse
@@ -465,7 +465,7 @@ The `multiverse` library then takes this user-declared syntax in the
 multiverse DSL and and compiles it into three separate, executable R
 expressions as shown in the figure below:
 
-<img src="man/figures/02-branch.png" width="90%" />
+<img src="man/figures/02-branch.png" alt="" width="90%" />
 
 More details on the `branch()` function can be found in the
 corresponding `vignette("branch")`.
@@ -791,7 +791,7 @@ output by `expand()`, see below) allows analysts to execute a particular
 analysis path and reproduce errors encountered in the execution of that
 specific path.
 
-<img src="man/figures/06-expand.png" width="90%" />
+<img src="man/figures/06-expand.png" alt="" width="90%" />
 
 ## Conclusion
 

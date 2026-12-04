@@ -13,8 +13,8 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/MUCollective/multiverse/workflows/R-CMD-check/badge.svg)](https://github.com/MUCollective/multiverse/actions) 
-[![codecov](https://codecov.io/gh/MUCollective/multiverse/branch/master/graph/badge.svg?token=LsJtjiw42J)](https://app.codecov.io/gh/MUCollective/multiverse)
+[![R-CMD-check](https://github.com/abhsarma/multiverse/workflows/R-CMD-check/badge.svg)](https://github.com/abhsarma/multiverse/actions) 
+[![codecov](https://codecov.io/gh/abhsarma/multiverse/branch/master/graph/badge.svg?token=LsJtjiw42J)](https://app.codecov.io/gh/abhsarma/multiverse)
 [![CRAN status](https://www.r-pkg.org/badges/version/multiverse)](https://cran.r-project.org/package=multiverse)
 ![Download count](https://cranlogs.r-pkg.org/badges/last-month/multiverse)
 
@@ -53,7 +53,7 @@ To install the latest development version from GitHub, you can use these R comma
 
 ```{r, eval = FALSE}
 install.packages("devtools")
-devtools::install_github("mucollective/multiverse")
+devtools::install_github("abhsarma/multiverse")
 ```
 
 ## Overview
@@ -65,7 +65,7 @@ In this document, we will provide you with details on how to quickly get started
 -   How conditions and dependencies can be declared in `multiverse`; conditions can be used to state when two steps in a multiverse are incompatible with one another. See `vignette("conditions")`.
 -   How multiverse results can be extracted and visualised. . See `vignette("visualising-multiverse")`.
 
-We also implement a series of end-to-end multiverse implementations using this package to demonstrate how it might be used (which can be found in the package [vignettes](https://mucollective.github.io/multiverse/)):
+We also implement a series of end-to-end multiverse implementations using this package to demonstrate how it might be used (which can be found in the package [vignettes](https://abhsarma.github.io/multiverse/)):
 
 -   Steegen et al.'s [original multiverse analysis](https://doi.org/10.1177/1745691616658637) of the paper [The fluctuating female vote: Politics, religion, and the ovulatory cycle](https://doi.org/10.1177/0956797612466416); can also be found **below**.
 -   Simonsohn et al.'s [specification curve analysis](http://dx.doi.org/10.2139/ssrn.2694998) of the paper [Female hurricanes are deadlier than male hurricanes](https://doi.org/10.1073/pnas.1402786111)
@@ -193,7 +193,7 @@ To get around these limitations, we need to declare this (multiverse DSL) code "
 
 #### Multiverse code blocks
 
-RMarkdown [supports languages other than R](https://bookdown.org/yihui/rmarkdown/language-engines.html) and these languages have dedicated code blocks. We extend this by providing [*multiverse code blocks*](https://mucollective.github.io/multiverse/articles/multiverse-in-rmd.html) which can be used instead of the regular `r` code block to write code inside a multiverse object (see \\link{multiverse-in-rmd} for more details on using the multiverse code blocks with RMarkdown). A *multiverse code block* is a custom engine designed to work with the `multiverse` package, to implement the multiverse analyses. This allows you to write more concise code and is more consistent with the interactive programming interface of RStudio. Below we show how code can be implemented using the *multiverse code block:* (***Note: if you are using an RScript or the R console, please skip to the next section as executing the code below will throw an error***)
+RMarkdown [supports languages other than R](https://bookdown.org/yihui/rmarkdown/language-engines.html) and these languages have dedicated code blocks. We extend this by providing [*multiverse code blocks*](https://abhsarma.github.io/multiverse/articles/multiverse-in-rmd.html) which can be used instead of the regular `r` code block to write code inside a multiverse object (see \\link{multiverse-in-rmd} for more details on using the multiverse code blocks with RMarkdown). A *multiverse code block* is a custom engine designed to work with the `multiverse` package, to implement the multiverse analyses. This allows you to write more concise code and is more consistent with the interactive programming interface of RStudio. Below we show how code can be implemented using the *multiverse code block:* (***Note: if you are using an RScript or the R console, please skip to the next section as executing the code below will throw an error***)
 
     ```{multiverse default-m-1, inside = M}`r ''`
     # here we just create the variable `df` in the multiverse
