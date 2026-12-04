@@ -90,5 +90,7 @@ jobs:
 
       - name: Test coverage
         if: matrix.config.r == 'release' && runner.os == 'Linux' && matrix.config.suffix == 'quick'
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         run: covr::codecov()
         shell: Rscript {0}
