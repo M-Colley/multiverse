@@ -140,7 +140,30 @@ add_and_parse_code <- function(multiverse, .expr, .name = NULL) {
     }
   }
 
+  position <- match(.name, names(.c))
+  if (position <= .loc) {
+    previous_dictionary <- m_obj$multiverse_diction
+    previous_parameters <- m_obj$parameters
+    previous_conditions <- m_obj$conditions
+    previous_parameter_set <- m_obj$parameter_set
+    parsed <- FALSE
+    on.exit({
+      if (!parsed) {
+        m_obj$multiverse_diction <- previous_dictionary
+        m_obj$parameters <- previous_parameters
+        m_obj$conditions <- previous_conditions
+        m_obj$parameter_set <- previous_parameter_set
+      }
+    }, add = TRUE)
+
+    # Keep the parsed prefix and rebuild the edited block and its successors.
+    prefix <- seq_len(position - 1L)
+    m_obj$multiverse_diction <- ordered_dict(previous_dictionary$as_list()[prefix])
+    m_obj$parameter_set <- names(get_parameter_conditions_list(unname(.c[prefix]))$parameters)
+  }
+
   mapply(parse_multiverse, .expr, names(.expr), MoreArgs = list(.multiverse = multiverse, .code = .c))
+  parsed <- TRUE
 
   m_obj$code <- .c
 
@@ -150,14 +173,12 @@ add_and_parse_code <- function(multiverse, .expr, .name = NULL) {
   # case 2: if a previous element, n, in the code list
   #  is being edited, unchanged until should be n - 1
 
-  if (tail(names(.c), n = 1) == .name) {
+  if (position == length(.c)) {
     # case 1
     m_obj$unchanged_until = length(.c) - 1
   } else {
     # case 2:
-    # `which` returns the index of the code block which has changed
-    # we substract one to indicate what has been unchanged
-    .p_idx = which( names(.c) == .name ) - 1
+    .p_idx = position - 1
   
     if (.p_idx == 0) m_obj$unchanged_until = NA
     else m_obj$unchanged_until = .p_idx

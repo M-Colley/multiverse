@@ -269,3 +269,27 @@ test_that("inside: unchanged_until and exec_until are correct", {
 
   expect_equal(attr(M, "multiverse")$unchanged_until, 1)
 })
+
+test_that("a failed edit preserves the parsed blocks and their parameters", {
+  M <- multiverse()
+  inside(M, z <- branch(setting, "one" ~ 1, "two" ~ 2),
+         .label = "prefix", .execute_default = FALSE)
+  inside(M, x <- branch(choice, "short" ~ 1, "long" ~ 2),
+         .label = "setup", .execute_default = FALSE)
+  inside(M, y <- branch(result, "same" %when% (choice == "short") ~ 3, "other" ~ 4),
+         .label = "analysis", .execute_default = FALSE)
+  m_obj <- attr(M, "multiverse")
+  previous_blocks <- m_obj$multiverse_diction$as_list()
+  previous_parameters <- parameters(M)
+
+  expect_error(inside(M, x <- 10, .label = "setup", .execute_default = FALSE))
+  expect_identical(m_obj$multiverse_diction$as_list(), previous_blocks)
+  expect_identical(parameters(M), previous_parameters)
+
+  inside(M, x <- branch(choice, "short" ~ 5, "long" ~ 6),
+         .label = "setup", .execute_default = FALSE)
+  expect_identical(names(m_obj$multiverse_diction$as_list()), c("prefix", "setup", "analysis"))
+  expect_identical(m_obj$multiverse_diction$get("prefix"), previous_blocks$prefix)
+  expect_false(identical(m_obj$multiverse_diction$get("analysis"), previous_blocks$analysis))
+  expect_identical(parameters(M), previous_parameters)
+})

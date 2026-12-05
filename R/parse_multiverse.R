@@ -45,35 +45,8 @@ globalVariables(c(".universe", ".parameter_assignment"))
 parse_multiverse <- function(.multiverse, .expr, .code, .label) {
   m_obj <- attr(.multiverse, "multiverse")
   
-  # if the newly added code is part of the multiverse dictionary, implies
-  # the user is editing pre-declared parameters. We need to recompute
-  # everything after that point
-  .names_in_m <- unlist(m_obj$multiverse_diction$keys())
-  
-  if (.label %in% .names_in_m) {
-    if ( which(names(.code) == .label) < length(.code)) {
-      .code = .code[-((which(names(.code) == .label)+1):length(.code))]
-    }
-    
-    # means that we need to remove parameters in the current .expr from parameter_set
-    new_params = get_parameter_conditions_list( unname(.expr) )$parameters
-    m_obj$parameter_set <- setdiff(m_obj$parameter_set, names(new_params))
-  }
-  
-  # multiverse_diction is an ordered dictionary with keys corresponding to the names of the code blocks (.label)
-  # calculates the previous row in the multiverse dictionary
-  if (length( m_obj$multiverse_diction$keys() ) == 0) .parent_key = NULL
-  else {
-    if (.label %in% m_obj$multiverse_diction$keys()) {
-      # user is editing a previously created code block or inside() with same label
-      p_idx <- which(m_obj$multiverse_diction$keys() == .label) - 1
-      if (p_idx == 0) .parent_key = NULL
-      else .parent_key = m_obj$multiverse_diction$keys()[[which(m_obj$multiverse_diction$keys() == .label) - 1]]
-    } else {
-      # user is declaring a new code block or inside()
-      .parent_key = unlist(tail(m_obj$multiverse_diction$keys(), 1))
-    }
-  }
+  .code <- .code[seq_len(match(.label, names(.code)))]
+  .parent_key <- unlist(tail(m_obj$multiverse_diction$keys(), 1))
   
   parameter_conditions_list <- get_parameter_conditions_list( unname(.code) )
   parameters = parameter_conditions_list$parameters
